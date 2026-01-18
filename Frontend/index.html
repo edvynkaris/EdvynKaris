@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdvynKaris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <section class="intro-screen">
+        <div class="logo-container">
+            <img src="/static/assets/logo.svg" alt="Logo EdvynKaris" class="main-logo-img">
+            <div class="logo-aura"></div> </div>
+        
+        <h1 class="brand-label">EdvynKaris</h1>
+        
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <header>
+        <nav>
+            <div class="logo-small">
+                <img src="/static/assets/logo.svg" alt="EK Logo">
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="active">Inicio</a></li>
+                <li><a href="#">Proyectos</a></li>
+                <li><a href="#">Tecnología</a></li>
+                <li><a href="#" class="btn-contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="vision-section">
+        <div class="content">
+            <h2 class="hero-title">Redefiniendo <br> <span class="highlight">El Futuro Digital</span></h2>
+            <p class="hero-subtitle">Desarrollo de software de alto impacto. Sin límites. Sin precedentes.</p>
+            
+            <div class="cta-container">
+                <button class="btn-primary" id="btnExplore">Explorar Sistema</button>
+                <button class="btn-secondary">Más Información</button>
+            </div>
+        </div>
+        
+        <div class="tech-visual">
+            <div class="circle-outer"></div>
+            <div class="circle-inner"></div>
+        </div>
+    </section>
+
+    <section class="content-section" id="nosotros">
+        <div class="glass-card full-width">
+            <h3 class="section-label">IDENTIDAD</h3>
+            <h2 class="section-title">Somos <span class="text-gradient">Arquitectos Digitales</span></h2>
+            <p class="section-text">
+                En EdvynKaris no escribimos código, escribimos el futuro. Somos un colectivo de mentes disruptivas enfocadas en crear ecosistemas digitales que superan los estándares de la industria actual.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section right-align" id="objetivo">
+        <div class="glass-card">
+            <h3 class="section-label">VISIÓN ESTRATÉGICA</h3>
+            <h2 class="section-title">Dominar la <span class="text-gradient">Vanguardia</span></h2>
+            <p class="section-text">
+                Nuestro objetivo es eliminar la barrera entre lo posible y lo imposible. Buscamos empoderar a empresas y usuarios con herramientas de seguridad impenetrable, inteligencia artificial adaptativa y velocidad sin precedentes.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section" id="info">
+        <h2 class="section-title center-title">Núcleo del Sistema</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon-box">01</div>
+                <h3>Seguridad</h3>
+                <p>Protocolos de encriptación de nivel militar para proteger tus datos más valiosos.</p>
+            </div>
+            <div class="info-card">
+                <div class="icon-box">02</div>
+                <h3>Velocidad</h3>
+                <p>Arquitectura optimizada en FastAPI para respuestas en milisegundos.</p>
+            </div>
+            <div class="info-card">
+                <div class="icon-box">03</div>
+                <h3>Escalabilidad</h3>
+                <p>Sistemas modulares diseñados para crecer sin límites técnicos.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="contactModal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <span class="close-modal">&times;</span>
+            
+            <h2 class="section-title" style="font-size: 2rem;">Iniciar <span class="text-gradient">Protocolo</span></h2>
+            <p class="section-text" style="margin-bottom: 2rem;">Déjanos tus datos. El sistema responderá en breve.</p>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="nombre" required placeholder=" ">
+                    <label for="nombre">Nombre Completo</label>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="email" id="correo" required placeholder=" ">
+                        <label for="correo">Correo Electrónico</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="telefono" placeholder=" ">
+                        <label for="telefono">Teléfono</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <select id="motivo" required>
+                        <option value="" disabled selected>Selecciona el Motivo</option>
+                        <option value="desarrollo">Desarrollo de Software</option>
+                        <option value="api">Servicios API</option>
+                        <option value="alianza">Alianza Comercial</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="mensaje" rows="4" required placeholder=" "></textarea>
+                    <label for="mensaje">Detalles del Requerimiento</label>
+                </div>
+
+                <button type="submit" class="btn-primary full-width-btn">Enviar Transmisión</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand-col">
+                <h2 class="footer-logo">EdvynKaris<span class="dot"></span></h2>
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">All Systems Operational</span>
+                </div>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Navegación</h4>
+                <a href="#">Inicio</a>
+                <a href="#nosotros">Identidad</a>
+                <a href="#objetivo">Visión</a>
+                <a href="#info">Núcleo</a>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Legal</h4>
+                <a href="#">Términos</a>
+                <a href="#">Privacidad</a>
+                <a href="#" class="footer-contact">ceo@edvynkaris.com</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 EdvynKaris Inc. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

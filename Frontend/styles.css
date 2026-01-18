@@ -1,0 +1,651 @@
+:root {
+    --primary: #671637;
+    --primary-glow: rgba(103, 22, 55, 0.6);
+    --bg-dark: #050505;
+    --text-white: #ffffff;
+    --text-gray: #a1a1a1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: fixed;
+    top: -20%;
+    left: -10%;
+    width: 60vw;
+    height: 60vh;
+    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+    filter: blur(120px);
+    z-index: -1;
+    animation: pulseGlow 10s infinite alternate;
+}
+
+/* --- PANTALLA 1: INTRO REVISADA --- */
+.intro-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Contenedor para manejar la luz detrás del logo */
+.logo-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    /* Esto asegura que el aura no se salga de control */
+    width: 100%; 
+    margin-top: -100px;
+}
+
+.main-logo-img {
+    position: relative;
+    width: 400px; /* Aumentamos el tamaño considerablemente */
+    height: auto;
+    z-index: 2;
+    animation: fadeInUp 1.5s ease-out;
+    
+    /* TRUCO VISUAL: */
+    /* 1. Un borde de luz blanca suave para despegarlo del fondo negro */
+    /* 2. Una sombra oscura interna para darle solidez */
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.4)) 
+            drop-shadow(0 0 15px rgba(0, 0, 0, 0.8));
+}
+
+/* El Aura: Hace que el logo se sienta gigante sin pixelarlo */
+.logo-aura {
+    position: absolute;
+    width: 500px; /* Aura más grande que el logo */
+    height: 500px;
+    /* Usamos un centro blanco muy tenue que se difumina al rojo y luego a transparente */
+    /* Esto crea el efecto "foco" detrás del logo */
+    background: radial-gradient(circle, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        rgba(103, 22, 55, 0.4) 40%, 
+        transparent 70%);
+    filter: blur(50px);
+    z-index: 1;
+    animation: pulseAura 5s infinite alternate;
+}
+
+/* Texto Descriptivo: Elegante, pequeño y espaciado */
+.brand-label {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+    margin-top: -70px; /* Pegado al aura */
+    opacity: 0.8;
+    animation: fadeInText 2s ease-out;
+    z-index: 5;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    width: 30px;
+    height: 50px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.scroll-indicator span {
+    width: 4px;
+    height: 10px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin-top: 10px;
+    animation: scrollAnim 2s infinite;
+}
+
+/* --- HEADER / NAV --- */
+header {
+    position: fixed; /* Ahora es fijo para flotar sobre todo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    
+    /* Estado inicial: Oculto y fuera de la pantalla (hacia arriba) */
+    background: rgba(5, 5, 5, 0.9); /* Un poco más oscuro para leerse mejor */
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 1rem 5%;
+    
+    /* Animación de entrada */
+    transform: translateY(-100%); /* Lo subimos para esconderlo */
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* Clase que JS añadirá cuando bajemos */
+header.header-visible {
+    transform: translateY(0); /* Vuelve a su sitio */
+    opacity: 1;
+}
+
+/* El resto del NAV se queda igual... */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-small img {
+    height: 60px;
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.logo-small img:hover { transform: rotate(10deg); }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--text-white); }
+
+.btn-contact {
+    border: 1px solid var(--text-gray);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-contact:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* --- PANTALLA 2: VISIÓN --- */
+.vision-section {
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-white);
+    position: relative;
+    display: inline-block;
+}
+
+.highlight::after {
+    content: 'El Futuro Digital';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--primary);
+    width: 0%;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: width 1s ease;
+}
+
+.vision-section:hover .highlight::after { width: 100%; }
+
+.hero-subtitle {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin-bottom: 3rem;
+}
+
+.cta-container { display: flex; gap: 1.5rem; }
+
+button {
+    padding: 1rem 2.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 0 20px rgba(103, 22, 55, 0.4);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 40px rgba(103, 22, 55, 0.7);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--text-gray);
+    color: white;
+}
+
+.tech-visual {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.circle-outer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.circle-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    opacity: 0.5;
+    filter: blur(20px);
+}
+
+/* ANIMACIONES */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; letter-spacing: 20px; }
+    to { opacity: 1; letter-spacing: 12px; }
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.7; }
+}
+
+@keyframes pulseAura {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(1.1); opacity: 0.6; }
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes scrollAnim {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(15px); }
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .vision-section { flex-direction: column; text-align: center; gap: 3rem;}
+    .tech-visual { display: none; }
+    .brand-label { letter-spacing: 8px; font-size: 1rem; }
+}
+
+/* --- NUEVAS SECCIONES DE CONTENIDO --- */
+
+.content-section {
+    min-height: 80vh; /* Altura considerable pero no pantalla completa obligatoria */
+    padding: 4rem 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Alineación alternativa para dar ritmo visual */
+.right-align {
+    align-items: flex-end;
+    text-align: right;
+}
+
+/* ESTILO TARJETA DE CRISTAL (GLASSMORPHISM) */
+.glass-card {
+    background: rgba(25, 25, 25, 0.6); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(10px); /* Desenfoque de fondo */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Borde sutil */
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 800px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary); /* Brilla al pasar el mouse */
+    box-shadow: 0 0 20px rgba(103, 22, 55, 0.2);
+}
+
+/* Títulos y textos */
+.section-label {
+    color: var(--primary);
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #fff, var(--text-gray));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-text {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* --- SECCIÓN FLEXIBLE (GRID) --- */
+.center-title {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--primary);
+}
+
+.icon-box {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.info-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.info-card p {
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .section-title { font-size: 2rem; }
+    .glass-card { padding: 2rem; }
+    .right-align { align-items: center; text-align: left; }
+}
+
+/* --- FOOTER / PIE DE PÁGINA --- */
+footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 4rem 10% 2rem;
+    margin-top: 4rem;
+    backdrop-filter: blur(10px);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-logo {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--text-white);
+}
+
+/* Indicador de Estado del Sistema */
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 15px;
+    border-radius: 20px;
+    width: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff88; /* Verde Hacker */
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff88;
+    animation: pulseGreen 2s infinite;
+}
+
+.status-text {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    font-family: 'Courier New', monospace; /* Fuente tipo código */
+    letter-spacing: 1px;
+}
+
+/* Enlaces del Footer */
+.footer-links-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-links-col h4 {
+    color: var(--text-white);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+.footer-links-col a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.footer-links-col a:hover {
+    color: var(--primary);
+    padding-left: 5px; /* Pequeño movimiento a la derecha */
+}
+
+.footer-contact {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+
+/* Copyright */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulseGreen {
+    0% { opacity: 0.5; box-shadow: 0 0 0px #00ff88; }
+    50% { opacity: 1; box-shadow: 0 0 10px #00ff88; }
+    100% { opacity: 0.5; box-shadow: 0 0 0px #00ff88; }
+}
+
+@media (max-width: 768px) {
+    .footer-container { flex-direction: column; gap: 2rem; }
+}
+
+/* --- VENTANA MODAL (Formulario Flotante) - COMPACTA --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1rem; /* Pequeño margen para móviles */
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 450px; /* Un poco más angosta también */
+    position: relative;
+    /* Reducimos el padding interno para ahorrar altura */
+    padding: 2rem; 
+    background: rgba(20, 20, 20, 0.98); 
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 50px rgba(103, 22, 55, 0.3);
+    border-radius: 15px;
+    
+    /* SEGURIDAD: Si la pantalla es muy bajita, permite hacer scroll dentro del modal */
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5rem; /* X más discreta */
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.close-modal:hover { color: var(--primary); }
+
+/* Estilos del Formulario Futurista */
+.form-group {
+    position: relative;
+    /* AQUÍ ESTÁ LA CLAVE: Redujimos el margen de 2rem a 1rem */
+    margin-bottom: 1.2rem; 
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Inputs y Textareas */
+input, select, textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--text-gray);
+    color: var(--text-white);
+    /* Redujimos el padding vertical un poco */
+    padding: 8px 0; 
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-bottom-color: var(--primary);
+    box-shadow: 0 10px 10px -10px rgba(103, 22, 55, 0.3);
+}
+
+/* Etiquetas Flotantes (Floating Labels) */
+label {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    color: var(--text-gray);
+    pointer-events: none;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+/* Magia: Cuando escribes, la etiqueta sube */
+input:focus ~ label, input:not(:placeholder-shown) ~ label,
+textarea:focus ~ label, textarea:not(:placeholder-shown) ~ label {
+    top: -15px; /* Sube un poco menos que antes */
+    font-size: 0.75rem;
+    color: var(--primary);
+}
+
+select {
+    color: var(--text-gray);
+}
+select:focus { color: var(--text-white); }
+option { background: #000; color: white; }
+
+.full-width-btn {
+    width: 100%;
+    margin-top: 0.5rem; /* Menos separación con el botón */
+    padding: 0.8rem; /* Botón un pelín más delgado */
+}
